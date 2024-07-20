@@ -11,14 +11,14 @@ PERMISSION_RESPONSIBLE_GROUPS = [
     UserGroups.staff.value, UserGroups.student.value, UserGroups.admin.value
 ]
 
-FIRST_DAY_DATE = datetime.datetime(2023, 8, 8, 0, 0).date()
+FIRST_DAY_DATE = datetime.datetime(2024, 8, 8, 0, 0).date()
 
 BOOK_CERTIFICATE_VALUE = 30
-INITIAL_MONEY = 80
+INITIAL_MONEY = 120
 INITIAL_MONEY_DESC = 'Поздравляем с началом экономической игры!'
 
 WORKOUT_BUDGET = 50.
-EXAM_BUDGET = 54.
+EXAM_BUDGET = 72.25
 ACTIVITY_REWARD = {
     'sport_activity': {
         'single': [20., 15., 10., 5.]
@@ -58,16 +58,16 @@ USE_PICS = True
 DEFAULT_PIC_PATH = 'bank/avatars/default.jpg'
 
 TAX_FROM_DAY = {
-    1: 20,
-    2: 20,
-    3: 20,
-    4: 20,
-    5: 20,
-    6: 20,
-    7: 20,
-    8: 20,
-    9: 20,
-    10: 20,
+    1: 15,
+    2: 15,
+    3: 15,
+    4: 15,
+    5: 15,
+    6: 15,
+    7: 15,
+    8: 15,
+    9: 15,
+    10: 15,
     11: 20,
     12: 20,
     13: 20,
