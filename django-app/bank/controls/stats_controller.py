@@ -24,9 +24,13 @@ def get_student_stats(user):
     student_accounts = Account.objects.filter(
         user__groups__name__contains=UserGroups.student.value)
     balances = [a.balance for a in student_accounts]
+    positive_balances = []
+    for balance in balances:
+        if balance >= 0:
+            positive_balances.append(balance)
     stats.update({
-        'sum_money': int(sum(balances)),
-        'mean_money': int(statistics.mean(balances))
+        'sum_money': int(sum(positive_balances)),
+        'mean_money': int(statistics.mean(positive_balances))
     })
 
   if user.has_perm(
@@ -61,10 +65,14 @@ def get_report_student_stats(user):
         user__groups__name__contains=UserGroups.student.value).order_by(
             'party', 'user__last_name')
     balances = [a.balance for a in student_accounts]
+    positive_balances = []
+    for balance in balances:
+        if balance >= 0:
+            positive_balances.append(balance)
     stats.update({
         'sum_money': int(sum(balances)),
-        'mean_money': int(statistics.mean(balances)),
-        'st_dev': round(statistics.stdev(balances), 2),
+        'mean_money': int(statistics.mean(positive_balances)),
+        'st_dev': round(statistics.stdev(positive_balances), 2),
     })
     accounts_info = []
     for acc in student_accounts:
